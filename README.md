@@ -1,20 +1,35 @@
 # k-digest-xxhash
 
-K 语言的快速内容指纹库。**实验性实现** · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0303 · 快速内容指纹 · **v0.2.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 XXH32 无种子流式摘要，输出大端字节。独立参考为 xxhash 4.1.0。
 
-## 使用
+## 架构与安装
 
-```k
-import digest_xxhash from "kense-labs/k-digest-xxhash@main";
-```
+公开接口与实现位于 [`digest_xxhash.k`](digest_xxhash.k)。
 
-[实际接口](digest_xxhash.k) · [端到端调用示例](tests/e2e.k) · [有限域验证与反例](verification/README.md)
+在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import digest_xxhash;`：
 
 ```sh
-k run tests/e2e.k
-k run verification/model.k
+k add kense-labs/k-digest-xxhash --version "^0.2.0"
+k lock
+k audit
 ```
 
-验证域为26 个长度（0 至 5000）输入字节为索引模 251，每项均核对中点分段和首位翻转的错误向量。 [原始设计](DESIGN.md)、[接口提案](API.md)与[验收规划](ACCEPTANCE.md)用于追踪后续工作，未覆盖的能力不计为已实现。
+## 本地验证与版本演进
+
+[实现](digest_xxhash.k) · [端到端测试](tests/e2e.k) · [形式化验证与反例](verification/README.md) · [变更日志](CHANGELOG.md)
+
+```sh
+k task ci
+# 或分步执行：
+k install --locked --offline
+k test --locked --offline
+k verify
+k build --locked --offline
+k publish --dry-run
+```
+
+验证域：26 个长度（0 至 5000）输入字节为索引模 251，每项均核对中点分段和首位翻转的错误向量。
+
+[设计](DESIGN.md)、[接口草案](API.md)与[验收规划](ACCEPTANCE.md)保留立项约定；版本演进遵循 [SemVer 2.0.0](https://github.com/kense-labs/kense/blob/main/ecosystem/VERSIONING.md)。
