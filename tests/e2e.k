@@ -7,5 +7,8 @@ fn main() {
     assert(a[..] == empty[..] && b[..] == abc[..]);
     var h = digest_xxhash::State { .. }; digest_xxhash::update_hash(h, "a"); digest_xxhash::update_hash(h, "bc");
     let c = digest_xxhash::finish(h); assert(c[..] == abc[..]);
+    let long_h = digest_xxhash::xxh32("0123456789abcdef0123");
+    var hl = digest_xxhash::State { .. }; digest_xxhash::update_hash(hl, "0123456789abcdef0123");
+    let long_h2 = digest_xxhash::finish(hl); assert(long_h[..] == long_h2[..]);
     print("E2E OK");
 }
