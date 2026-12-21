@@ -8,7 +8,7 @@ English | [简体中文](README.zh-CN.md)
 
 ## Overview
 
-XXH32 无种子流式摘要，输出大端字节。独立参考为 xxhash 4.1.0。
+XXH32 streaming and one-shot hashing (seeded and unseeded, returning `u32` or big-endian `u8[4]`) and one-shot XXH64 (`xxh64_u64`).
 
 ## Architecture
 

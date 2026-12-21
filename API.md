@@ -3,8 +3,15 @@
 建议导入名为 `digest_xxhash`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-update_hash(input, options) -> Result
-xxhash_diagnostic(error) -> Diagnostic
+xxh32_init(seed: u32) -> State
+xxh32_reset(h: State&, seed: u32)
+update_hash(h: State&, s: const u8[:])
+finish_u32(h: State&) -> u32
+finish(h: State&) -> u8[4]
+xxh32(s: const u8[:]) -> u8[4]
+xxh32_with_seed(s: const u8[:], seed: u32) -> u8[4]
+xxh32_u32(s: const u8[:], seed: u32) -> u32
+xxh64_u64(s: const u8[:], seed: u64) -> u64
 ```
 
 | 契约 | 含义 |

@@ -41,4 +41,10 @@ fn main() {
         var h = digest_xxhash::State { .. }; digest_xxhash::update_hash(h, s[..length / 2]); digest_xxhash::update_hash(h, s[length / 2..length]);
         let parts = digest_xxhash::finish(h);
         law(i, i % 2 == 0, result[..] == want[..], parts[..] == vectors[j][..]); }
+    var hs = digest_xxhash::xxh32_init(42);
+    digest_xxhash::update_hash(hs, "abc");
+    let s1 = digest_xxhash::finish_u32(hs);
+    digest_xxhash::xxh32_reset(hs, 0);
+    digest_xxhash::update_hash(hs, "abc");
+    law(52, true, s1 == digest_xxhash::xxh32_u32("abc", 42) && digest_xxhash::finish_u32(hs) == 0x32d153ff, digest_xxhash::xxh64_u64("abc", 0) == 0x44bc2cf5ad770999);
 }

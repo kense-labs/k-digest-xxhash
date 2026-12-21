@@ -2,6 +2,12 @@
 
 All notable changes to `k-digest-xxhash` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-22
+
+### Added
+- Added seeded XXH32 APIs (`xxh32_init`, `xxh32_reset`, `finish_u32`, `xxh32_u32`, `xxh32_with_seed`).
+- Added one-shot XXH64 (`xxh64_u64`).
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
