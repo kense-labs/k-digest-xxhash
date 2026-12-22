@@ -4,5 +4,12 @@
   "mutant": [
     "            h.lanes[j] = rotl(v, 13) * P1; } } }",
     "            h.lanes[j] = rotl(v, 12) * P1; } } }"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 53,
+    "prefix": 52,
+    "previousFull": 52,
+    "previousSource": "4a4b2dc90c275b8aa6b73583f65724d986e8a25c",
+    "preservedRowsSha256": "4673a88cc331a4d6f490aaf7d0506d5cc51923b455ae41c8b310984f466b8f57"
+  }
 }
