@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `4a4b2dc90c275b8aa6b73583f65724d986e8a25c`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `b10785f0068b7e7c789cc8ad1b6070e691fe9a20`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为XXH32 无种子流式摘要，输出大端字节。独立参考为 xxhash 4.1.0。
-- [独立判据及枚举](model.k) 生成 52 个观察值，期望为真的有 26 个，为假的有 26 个。
+- [独立判据及枚举](model.k) 生成 53 个观察值，期望为真的有 27 个，为假的有 26 个。
 - 输入边界为26 个长度（0 至 5000）输入字节为索引模 251，每项均核对中点分段和首位翻转的错误向量。
-- 契约文件 SHA-256 为 `a2f12238be5c17ed43b370bceb617c320e8220c40b7ab5032036b98d38dd72b1`。
+- 契约文件 SHA-256 为 `cbba0feb727bbfdc4cd5663d4c3fa0b042ec9d9547845ff31e725a265379ee3a`。
 
 ## 结果
 
 ```text
-states: 103 generated, 52 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=51 Evaluate=51
-VERDICT: PASS
 states: 105 generated, 53 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=52 Evaluate=52
+VERDICT: PASS
+states: 107 generated, 54 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=53 Evaluate=53
 VERDICT: PASS
 ```
 
